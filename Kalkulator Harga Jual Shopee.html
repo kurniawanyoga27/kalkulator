@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kalkulator Harga Jual Shopee</title>
+<meta name="claude:search" content="Kalkulator harga jual untuk penjual Shopee Indonesia. Hitung biaya admin, Gratis Ongkir XTRA, Promo XTRA, biaya proses, keuntungan bersih, dan harga jual yang disarankan.">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f5f7;--card:#fff;--ink:#182230;--mut:#5d6b7c;--line:#d5dce4;--ac:#d83c12;--paper:#fffdf6;--bad:#b42318;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121820;--card:#1b232e;--ink:#e8edf3;--mut:#9dabbc;--line:#33404f;--ac:#ff7a50;--paper:#222b36;--bad:#ff8a80}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121820;--card:#1b232e;--ink:#e8edf3;--mut:#9dabbc;--line:#33404f;--ac:#ff7a50;--paper:#222b36;--bad:#ff8a80}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'Plus Jakarta Sans',system-ui,sans-serif}
+main{max-width:940px;margin:auto;padding:20px 16px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:start}
+header{grid-column:1/-1}h1{margin:0;font-size:1.7rem}h2{font-size:1rem;margin:18px 0 8px}h2:first-child{margin-top:0}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+label{display:block;margin:8px 0;color:var(--mut);font-size:.87rem}
+input,select{width:100%;margin-top:3px;padding:9px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);font:inherit}
+input[type=checkbox]{width:auto;margin:0 8px 0 0;accent-color:var(--ac)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;align-items:end}
+#struk{background:var(--paper);border-top:5px solid var(--ac)}
+#harga{font-size:2.3rem;font-weight:800;color:var(--ac)}
+.r{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.t{font-weight:800}small{color:var(--mut)}.bad{color:var(--bad)}
+</style></head><body><main>
+<header><h1>Kalkulator harga jual Shopee</h1><small>Isi modal dan biaya, hasilnya langsung muncul.</small></header>
+<section>
+<h2>Mau hitung apa?</h2>
+<select id="mode" aria-label="Mode hitung"><option value="rp">Cari harga jual dari target untung (Rp)</option><option value="pct">Cari harga jual dari target margin (%)</option><option value="cek">Cek untung dari harga jual saya</option></select>
+<label><span id="lt"></span><input id="target" type="number" min="0" value="10000"></label>
+<h2>Modal</h2>
+<div class="two">
+<label>Modal produk per pcs (Rp)<input id="modal" type="number" min="0" value="30000"></label>
+<label>Packing per pesanan (Rp)<input id="pack" type="number" min="0" value="1500"></label>
+<label>Iklan per pesanan (Rp)<input id="iklan" type="number" min="0" value="0"></label>
+<label>Jumlah pcs per pesanan<input id="qty" type="number" min="1" value="1"></label>
+</div>
+<h2>Biaya admin</h2>
+<label>Jenis toko<select id="toko"><option value="0">Non-Star / Star / Star+</option><option value="1">Shopee Mall</option></select></label>
+<label>Kategori (perkiraan tarif)<select id="kat"><option value="10">Fashion, tas, sepatu, aksesori</option><option value="9.5">Elektronik, HP, komputer</option><option value="6.5">Kecantikan</option><option value="6">Makanan</option><option value="">Lainnya (isi sendiri)</option></select></label>
+<div class="two">
+<label>Biaya admin (%)<input id="admin" type="number" step="0.05" value="10"></label>
+<label>Biaya proses per pesanan (Rp)<input id="proses" type="number" value="1250"></label>
+</div>
+<h2>Program dan promosi (isi 0 jika tidak ikut)</h2>
+<div class="two">
+<label>Gratis Ongkir XTRA (%)<input id="gox" type="number" step="0.1" value="0"></label>
+<label>Promo XTRA<select id="promo"><option value="0,0">Tidak ikut</option><option value="4.5,60000">XTRA 4,5%</option><option value="6.5,80000">XTRA+ 6,5%</option></select></label>
+<label>Live/Video XTRA (%)<input id="live" type="number" value="0"></label>
+<label>Komisi afiliasi (%)<input id="afil" type="number" value="0"></label>
+<label>Voucher toko (%)<input id="vou" type="number" value="0"></label>
+<label>Diskon coret (%)<input id="disk" type="number" value="0"></label>
+</div>
+<label><input id="pph" type="checkbox">Kena pungutan PPh 0,5%</label>
+<small>Gratis Ongkir XTRA ukuran biasa sekitar 1,5–11% (maks Rp60.000/produk), tergantung kategori.</small>
+</section>
+<section id="struk" aria-live="polite"></section>
+<p style="grid-column:1/-1;margin:0"><small>Tarif dari rangkuman situs pihak ketiga, dicek 26 Desember 2026, dan bisa berubah. Cocokkan dengan Seller Centre tokomu lalu ubah angkanya bila berbeda. Hasil ini perkiraan; ukuran khusus, pre-order, dan retur belum dihitung.</small></p>
+</main>
+<script>
+const $=id=>document.getElementById(id),n=id=>Math.max(0,parseFloat($(id).value)||0);
+const rp=x=>(x<0?'-':'')+'Rp'+Math.abs(Math.round(x)).toLocaleString('id-ID');
+function hitung(h){
+ const q=Math.max(1,n('qty')),bruto=h*q,v=bruto*Math.min(n('vou'),100)/100,d=bruto-v;
+ const cap=(p,m)=>Math.min(d*p/100,m*q),[pp,pm]=$('promo').value.split(',').map(Number);
+ const f=[['Biaya admin',d*n('admin')/100],['Biaya proses pesanan',n('proses')],['Gratis Ongkir XTRA',cap(n('gox'),60000)],['Promo XTRA',cap(pp,pm)],['Live/Video XTRA',d*n('live')/100],['Komisi afiliasi',d*n('afil')/100],['Biaya pembayaran Mall',$('toko').value==='1'?Math.min(d*.018,50000*q):0],['PPh 0,5%',$('pph').checked?d*.005:0]];
+ const pot=f.reduce((a,x)=>a+x[1],0),m=n('modal')*q,lain=n('pack')+n('iklan');
+ return{q,bruto,v,f,pot,m,lain,cair:d-pot,untung:d-pot-m-lain}
+}
+function render(){
+ const mode=$('mode').value,t=n('target');
+ $('lt').textContent={rp:'Target untung per pesanan (Rp)',pct:'Target margin dari harga jual (%)',cek:'Harga jual per pcs (Rp)'}[mode];
+ let h=t;
+ if(mode!=='cek'){
+  const ok=x=>{const r=hitung(x);return r.untung>=(mode==='rp'?t:r.bruto*t/100)};
+  let lo=0,hi=1e10;
+  if(!ok(hi)){$('struk').innerHTML='<p class="bad t">Target ini tidak bisa dicapai. Turunkan margin atau persentase biaya.</p>';return}
+  for(let i=0;i<60;i++){const md=(lo+hi)/2;ok(md)?hi=md:lo=md}
+  h=Math.ceil((hi-.001)/100)*100;
+ }
+ const r=hitung(h),row=(a,b,c='')=>`<div class="r ${c}"><span>${a}</span><span>${b}</span></div>`;
+ const dk=Math.min(n('disk'),95);
+ $('struk').innerHTML=`<small>${mode==='cek'?'Harga jual kamu':'Harga jual disarankan'} per pcs</small><div id="harga">${rp(h)}</div>
+ ${dk?`<div>Pasang harga awal <b>${rp(Math.ceil(h/(1-dk/100)/100)*100)}</b>, lalu diskon ${dk}%.</div>`:''}
+ <h2>Rincian per pesanan</h2>${row(`Penjualan (${r.q} pcs)`,rp(r.bruto))}${r.v?row('Voucher toko',rp(-r.v)):''}
+ ${r.f.filter(x=>x[1]>0).map(x=>row(x[0],rp(-x[1]))).join('')}
+ ${row('Total potongan Shopee',rp(-r.pot),'t')}${row('Dana cair',rp(r.cair),'t')}${row('Modal produk',rp(-r.m))}${row('Packing dan iklan',rp(-r.lain))}
+ ${row(r.untung<0?'Rugi bersih':'Untung bersih',rp(r.untung),'t'+(r.untung<0?' bad':''))}
+ <p><small>Margin ${(r.bruto?r.untung/r.bruto*100:0).toFixed(1).replace('.',',')}% dari harga jual.</small></p>`;
+}
+$('kat').onchange=()=>{if($('kat').value)$('admin').value=$('kat').value;render()};
+document.addEventListener('input',render);render();
+</script></body></html>
